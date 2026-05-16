@@ -1,0 +1,50 @@
+services:
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - backend/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "${DB_PORT:-5432}"
+      DB_USER: "${DB_USER:-simpleitsm_user}"
+      DB_PASSWORD: "${DB_PASSWORD:-change-me}"
+      DB_NAME: "${DB_NAME:-simpleitsm}"
+      RUN_MIGRATIONS: "false"
+      RUN_COLLECTSTATIC: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f gunicorn >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+      
+  db:
+    image: postgres:17.9
+    env_file:
+      - backend/.env
+    environment:
+      POSTGRES_USER: "${DB_USER:-simpleitsm_user}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-change-me}"
+      POSTGRES_DB: "${DB_NAME:-simpleitsm}"
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$DB_USER -d $$DB_NAME"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  db_data:

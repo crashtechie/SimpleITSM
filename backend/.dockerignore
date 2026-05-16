@@ -1,0 +1,47 @@
+# VCS
+.git
+.gitignore
+
+# Python cache/venv
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.python-version
+.venv/
+venv/
+env/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Local runtime artifacts
+*.log
+*.sqlite3
+db.sqlite3
+staticfiles/
+media/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.tox/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Env files
+.env
+.env.*
+
+# Node/frontend artifacts
+node_modules/
