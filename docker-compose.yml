@@ -6,7 +6,7 @@ services:
     env_file:
       - backend/.env
     environment:
-      DB_HOST: db
+      DB_HOST: "${DB_HOST:-db}"
       DB_PORT: "${DB_PORT:-5432}"
       DB_USER: "${DB_USER:-simpleitsm_user}"
       DB_PASSWORD: "${DB_PASSWORD:-change-me}"
