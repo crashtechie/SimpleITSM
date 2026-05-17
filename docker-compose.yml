@@ -21,7 +21,11 @@ services:
     volumes:
       - ./backend:/app
     healthcheck:
-      test: ["CMD-SHELL", "pgrep -f gunicorn >/dev/null || exit 1"]
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health/')\" || exit 1",
+        ]
       interval: 30s
       timeout: 10s
       retries: 5
